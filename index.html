@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@300..900&display=swap" rel="stylesheet" />
+    <title>E-commerce product page</title>
+    <style>
+      body { font-family: 'Kumbh Sans', sans-serif; }
+
+      .thumb-container {
+        position: relative;
+        display: inline-block;
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border-color 0.2s;
+        flex-shrink: 0;
+      }
+      .thumb-container img {
+        display: block;
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+      .thumb-overlay {
+        position: absolute;
+        inset: 0;
+        background: white;
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+      }
+      .thumb-container.active {
+        border-color: hsl(26, 100%, 55%);
+      }
+      .thumb-container.active .thumb-overlay {
+        opacity: 0.5;
+      }
+
+      #nav-links a {
+        position: relative;
+        padding-bottom: 4px;
+        transition: color 0.2s;
+        text-decoration: none;
+      }
+      #nav-links a::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: hsl(26, 100%, 55%);
+        transition: width 0.2s;
+      }
+      #nav-links a:hover::after { width: 100%; }
+      #nav-links a:hover { color: #111; }
+
+      .avatar-img:hover {
+        outline: 2px solid hsl(26, 100%, 55%);
+        outline-offset: 2px;
+      }
+
+      .lb-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: white;
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        border: none;
+        transition: background 0.2s;
+      }
+      .lb-nav-btn:hover { background: hsl(26, 100%, 93%); }
+      #lb-prev { left: -22px; }
+      #lb-next { right: -22px; }
+
+      .main-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: white;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 5;
+        border: none;
+        transition: background 0.2s;
+      }
+      .main-nav-btn:hover { background: hsl(26, 100%, 93%); }
+      #main-prev { left: 14px; }
+      #main-next { right: 14px; }
+
+      body.dark { background-color: #111827; color: #f9fafb; }
+      body.dark #nav-links a { color: #9ca3af; }
+      body.dark #nav-links a:hover { color: #f9fafb; }
+      body.dark .cart-svg { color: #f9fafb; }
+      body.dark #cart-box { background-color: #1f2937; border-color: #374151; }
+      body.dark #cart-box h3 { color: #f9fafb; }
+      body.dark #cart-content { color: #9ca3af; }
+      body.dark .cart-item-name { color: #e5e7eb !important; }
+      body.dark .cart-item-total { color: #f9fafb !important; }
+      body.dark .mobile-menu-panel { background-color: #1f2937; }
+      body.dark .mobile-menu-panel a { color: #f9fafb; }
+      body.dark .mobile-menu-panel button { color: #9ca3af; }
+      body.dark .product-label { color: #9ca3af; }
+      body.dark .product-title { color: #f9fafb; }
+      body.dark .product-desc { color: #9ca3af; }
+      body.dark .price-main { color: #f9fafb; }
+      body.dark .price-old { color: #6b7280; }
+      body.dark .qty-box { background-color: #374151; }
+      body.dark .qty-display { color: #f9fafb; }
+      body.dark #logo { filter: invert(1); }
+      body.dark .hamburger-icon { stroke: #f9fafb; }
+    </style>
+  </head>
+
+  <body class="bg-white text-black min-h-screen ">
+    <div class="w-full px-4 sm:px-8 md:px-12 lg:px-24">
+      <div class="flex items-center justify-between py-5 border-b border-gray-200">
+
+        <div class="flex items-center gap-4 md:gap-10">
+          <button id="menu-btn" class="md:hidden p-1 focus:outline-none">
+            <svg class="hamburger-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+
+          <a href="index.html">
+            <img id="logo" src="/sneakers_page/images/logo.svg" alt="Sneakers" class="h-5" />
+          </a>
+
+          <nav id="nav-links" class="hidden md:flex gap-8 text-gray-500 font-normal text-sm">
+            <a href="#">Collections</a>
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-5 relative">
+          <button id="cart-icon-btn" class="relative focus:outline-none">
+            <svg class="cart-svg w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            <span id="cart-count" class="hidden absolute -top-2 -right-2 bg-orange-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full leading-none min-w-[18px] text-center">0</span>
+          </button>
+
+          <div id="cart-box" class="hidden absolute right-0 top-12 w-72 bg-white rounded-2xl p-5 z-50 border border-gray-200">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3 mb-4">
+              <h3 class="font-bold text-sm">Cart</h3>
+              <button id="close-box" class="text-gray-400 hover:text-gray-700 text-2xl leading-none">&times;</button>
+            </div>
+            <div id="cart-content" class="text-sm text-gray-500 text-center py-2">Your cart is empty.</div>
+          </div>
+
+          <img src="/sneakers_page/images/image-avatar.png" class="avatar-img w-9 h-9 rounded-full cursor-pointer object-cover" />
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 md:hidden">
+      <div class="mobile-menu-panel bg-white w-64 h-full p-6">
+        <button id="close-menu" class="text-gray-500 text-3xl mb-8 block leading-none">&times;</button>
+        <nav class="flex flex-col gap-6 font-bold text-black text-base">
+          <a href="#">Collections</a>
+          <a href="#">Men</a>
+          <a href="#">Women</a>
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="w-full flex justify-center px-4 sm:px-8 md:px-12 lg:px-24 py-10 md:py-16">
+      <div class="flex flex-col md:flex-row gap-10 lg:gap-28 items-start md:items-center w-full max-w-6xl"> 
+
+        <div class="w-full md:w-1/2 lg:max-w-[440px]">
+          <div class="relative rounded-2xl overflow-hidden bg-gray-100">
+            <img
+              id="mainImage"
+              class="w-full aspect-square object-cover cursor-pointer rounded-2xl"
+              src="/sneakers_page/images/image-product-1.jpg"
+              alt="Product image"
+            />
+            <button class="main-nav-btn md:hidden" id="main-prev" aria-label="Previous image">
+              <img src="/sneakers_page/images/icon-previous.svg" class="w-3.5 h-3.5" />
+            </button>
+            <button class="main-nav-btn md:hidden" id="main-next" aria-label="Next image">
+              <img src="/sneakers_page/images/icon-next.svg" class="w-3.5 h-3.5" />
+            </button>
+          </div>/sneakers
+
+          <div class="hidden md:flex flex-wrap gap-6 mt-5 justify-center" id="thumb-row"></div>
+        </div>
+
+        <div class="w-full md:w-1/2">
+          <p class="product-label text-gray-500 font-bold text-xs tracking-[0.15em] uppercase mb-4">Sneaker Company</p>
+
+          <h1 class="product-title font-extrabold text-3xl md:text-4xl lg:text-[2.6rem] leading-tight mb-5 text-gray-900">
+            Fall Limited Edition<br class="hidden md:block" /> Sneakers
+          </h1>
+
+          <p class="product-desc text-gray-500 text-sm leading-7 mb-7">
+            These low-profile sneakers are your perfect casual wear companion.
+            Featuring a durable rubber outer sole, they'll withstand everything
+            the weather can offer.
+          </p>
+
+          <div class="flex flex-col gap-1 mb-7">
+            <div class="flex items-center gap-3">
+              <span class="price-main text-3xl font-extrabold text-gray-900">$125.00</span>
+              <span class="bg-black text-white font-bold text-xs px-2 py-0.5 rounded-md">50%</span>
+            </div>
+            <span class="price-old text-gray-400 line-through text-sm">$250.00</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-4 w-full max-w-md">
+            <div class="qty-box flex items-center justify-between bg-gray-100 rounded-xl px-4 py-3 w-full sm:w-40 flex-shrink-0">
+              <button id="minusBtn" class=" cursor-pointer hover:opacity-60 transition-opacity">
+                <img src="/sneakers_page/images/icon-minus.svg" class="w-3 h-1" />
+              </button>
+              <span id="quantity" class="qty-display font-bold text-base select-none">1</span>
+              <button id="plusBtn" class="cursor-pointer hover:opacity-60 transition-opacity">
+                <img src="/sneakers_page/images/icon-plus.svg" class="w-3 h-3" />
+              </button>
+            </div>
+
+            <button
+              id="addToCartBtn"
+                class="flex-1 min-w-[160px] bg-orange-500 hover:bg-orange-400 active:scale-[0.98] transition-all text-black font-bold rounded-xl py-3 text-sm flex items-center justify-center gap-2"
+            >
+              <img src="/sneakers_page/images/icon-cart.svg" class="w-4 h-4" />
+              Add to cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <div id="lightbox" class="hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-6">
+      <div class="flex flex-col items-center gap-5 w-full max-w-md">
+        <button id="closeLightbox" class="self-end text-white text-3xl leading-none hover:text-orange-400 transition-colors">&times;</button>
+
+        <div class="relative w-full">
+          <img
+            id="lightboxImage"
+            class="w-full aspect-square object-cover rounded-2xl"
+            src="/sneakers_page/images/image-product-1.jpg"
+            alt="Lightbox image"
+          />
+          <button class="lb-nav-btn" id="lb-prev" aria-label="Previous">
+            <img src="/sneakers_page/images/icon-previous.svg" class="w-3.5 h-3.5" />
+          </button>
+          <button class="lb-nav-btn" id="lb-next" aria-label="Next">
+            <img src="/sneakers_page/images/icon-next.svg" class="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div class="flex gap-4 justify-center" id="lb-thumb-row"></div>
+      </div>
+    </div>
+
+    <button
+      id="themeToggle"
+      class="fixed right-5 bottom-5 bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors z-40"
+    >
+      Dark Mode
+    </button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
